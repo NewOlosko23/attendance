@@ -1,0 +1,82 @@
+import type { Device } from '../types/attendance';
+
+export const initialDevices: Device[] = [
+  {
+    id: 'dev-k40-main',
+    name: 'Main Hotel Terminal',
+    model: 'Biometric Terminal',
+    serialNumber: 'BIO-TERM-DEMO-88412',
+    location: 'Main Hotel — Staff Entrance Lobby',
+    status: 'ONLINE',
+    active: true,
+    lastSeen: '2026-12-03T11:44:00+03:00',
+    lastPunchAt: '2026-12-03T11:32:00+03:00',
+    lastKnownIp: '192.168.10.42 (Demo)',
+    timezone: 'Africa/Nairobi',
+    firmwareVersion: 'Ver 6.60 (Demo)',
+    communicationLogs: [
+      {
+        id: 'comm-01',
+        timestamp: '2026-12-03T11:44:00+03:00',
+        type: 'HEARTBEAT',
+        message: 'Terminal heartbeat acknowledged by ingestion service.',
+      },
+      {
+        id: 'comm-02',
+        timestamp: '2026-12-03T11:32:00+03:00',
+        type: 'PUNCH_BATCH',
+        message: 'Received 1 attendance punch record (PIN 1048).',
+        recordCount: 1,
+      },
+      {
+        id: 'comm-03',
+        timestamp: '2026-12-03T08:31:00+03:00',
+        type: 'PUNCH_BATCH',
+        message: 'Received 3 morning/day attendance punch records.',
+        recordCount: 3,
+      },
+      {
+        id: 'comm-04',
+        timestamp: '2026-12-03T06:15:00+03:00',
+        type: 'PUNCH_BATCH',
+        message: 'Received 19 morning shift check-in and night shift check-out records.',
+        recordCount: 19,
+      },
+    ],
+  },
+  {
+    id: 'dev-k40-service',
+    name: 'Service Wing Annex',
+    model: 'Biometric Terminal',
+    serialNumber: 'BIO-TERM-DEMO-88419',
+    location: 'Main Hotel — Kitchen & Loading Bay',
+    status: 'OFFLINE',
+    active: true,
+    lastSeen: '2026-12-03T07:18:00+03:00',
+    lastPunchAt: '2026-12-03T06:09:00+03:00',
+    lastKnownIp: '192.168.10.45 (Demo)',
+    timezone: 'Africa/Nairobi',
+    firmwareVersion: 'Ver 6.60 (Demo)',
+    communicationLogs: [
+      {
+        id: 'comm-101',
+        timestamp: '2026-12-03T07:25:00+03:00',
+        type: 'CONNECTION_LOST',
+        message: 'Terminal missed 3 consecutive heartbeat intervals (offline threshold: 5m).',
+      },
+      {
+        id: 'comm-102',
+        timestamp: '2026-12-03T07:18:00+03:00',
+        type: 'HEARTBEAT',
+        message: 'Last successful terminal heartbeat received.',
+      },
+      {
+        id: 'comm-103',
+        timestamp: '2026-12-03T06:09:00+03:00',
+        type: 'PUNCH_BATCH',
+        message: 'Received 4 kitchen staff punch records.',
+        recordCount: 4,
+      },
+    ],
+  },
+];

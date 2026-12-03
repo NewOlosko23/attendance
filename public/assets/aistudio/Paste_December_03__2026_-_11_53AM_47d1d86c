@@ -1,0 +1,1754 @@
+# MASTER DEVELOPMENT PROMPT: AVODAL ATTENDANCE MANAGEMENT DASHBOARD
+
+## 1. PROJECT OVERVIEW
+
+You are a senior product designer, UI/UX engineer and frontend software developer.
+
+Your task is to design and implement a complete, production-quality administrative web application for **Avodal Attendance**, a workforce time and attendance management system built around the ZKTeco K40 fingerprint attendance terminal.
+
+The application will allow hotel management and authorised administrators to monitor employee attendance, manage employee records, configure shifts, inspect attendance records, review timesheets, monitor device connectivity and manage dashboard users.
+
+You are building the **complete frontend UI using realistic mock data**.
+
+Do not implement the backend, database, device communication or actual authentication integration at this stage.
+
+The objective is to establish the entire user experience, navigation structure, design system, page layouts, interactions and frontend architecture before connecting the application to the actual API.
+
+Read the existing project PRD carefully before implementation. It is the functional source of truth.
+
+### Product identity
+
+Product name: Avodal Attendance
+
+Company: Avodal
+
+Brand positioning: Engineered Digital Systems
+
+Technology stack:
+- React 18
+- Vite
+- TypeScript
+- Tailwind CSS v3
+- React Router
+- Framer Motion (`motion/react`)
+- Lucide React icons
+- Recharts for analytics and charts
+- TanStack Query where appropriate for future API integration
+- React Hook Form and Zod for forms and validation
+
+Use the existing project configuration if the project is already initialized. Do not unnecessarily replace working dependencies, configurations or infrastructure.
+
+---
+
+# 2. DESIGN DIRECTION
+
+Create a modern enterprise SaaS dashboard.
+
+The interface should feel like a professionally engineered workforce management product, not a generic admin template or a hastily assembled collection of cards.
+
+Design inspiration should come from the quality of products such as Linear, Stripe, Vercel, Ramp and modern enterprise HR management platforms.
+
+Do not copy their interfaces. Use them as references for design discipline, hierarchy, spacing, typography and interaction quality.
+
+### 2.1 Brand colours
+
+Use the Avodal brand palette:
+
+| Token | Colour | Usage |
+|---|---|---|
+| Deep Navy | #0D1117 | Sidebar, brand elements |
+| Electric Blue | #2563EB | Primary actions, active navigation |
+| Steel Gray | #6B7280 | Secondary text |
+| Background | #F7F8FA | Main application background |
+| Surface | #FFFFFF | Cards and panels |
+| Border | #E5E7EB | Dividers and borders |
+
+Semantic colours:
+- Success: #16A34A
+- Warning: #D97706
+- Error: #DC2626
+- Information: #2563EB
+
+Use restrained shades of these colours for backgrounds and badges.
+
+Do not introduce unnecessary gradients, neon effects, glowing cards or excessive decoration.
+
+### 2.2 Typography
+
+Use Outfit throughout the application.
+
+Typography hierarchy:
+- Page headings: Outfit SemiBold.
+- Section headings: Outfit Medium/SemiBold.
+- Body text: Outfit Regular.
+- Labels and metadata: Outfit Regular/Medium.
+- Important statistics: Outfit SemiBold/Bold.
+
+Establish consistent typography sizes and line heights.
+
+### 2.3 Overall visual language
+
+The dashboard should have:
+
+- A light workspace.
+- A deep navy sidebar.
+- White cards.
+- Subtle borders.
+- Soft, restrained shadows.
+- Consistent spacing.
+- Carefully aligned elements.
+- Clear information hierarchy.
+- Appropriate whitespace.
+- Professional data tables.
+- Consistent icon sizing.
+- Meaningful colour-coded status indicators.
+
+Avoid:
+- Excessively rounded cards.
+- Large decorative illustrations.
+- Oversized typography.
+- Unnecessary gradients.
+- Excessive use of blue.
+- Randomly positioned icons.
+- Crowded interfaces.
+- Repeated generic dashboard components.
+- Fake analytics that do not communicate useful information.
+
+Use a consistent 8px spacing system.
+
+The finished product must look like a cohesive enterprise application.
+
+---
+
+# 3. APPLICATION STRUCTURE
+
+Build a complete application with two distinct layouts.
+
+1. Authentication layout.
+2. Main dashboard layout.
+
+## 3.1 Authentication routes
+
+Implement:
+
+- `/login`
+- `/forgot-password`
+- `/reset-password`
+
+## 3.2 Dashboard routes
+
+Implement the following routes:
+
+- `/dashboard`
+- `/dashboard/live`
+- `/dashboard/attendance`
+- `/dashboard/timesheets`
+- `/dashboard/employees`
+- `/dashboard/employees/:id`
+- `/dashboard/departments`
+- `/dashboard/shifts`
+- `/dashboard/devices`
+- `/dashboard/devices/:id`
+- `/dashboard/users`
+- `/dashboard/audit-log`
+- `/dashboard/settings`
+
+All routes must be functional and navigable.
+
+Do not leave placeholder pages, blank routes or unfinished modules.
+
+Every route must have a properly designed page, meaningful mock data and appropriate interactions.
+
+Implement a 404 page for unknown routes.
+
+---
+
+# 4. GLOBAL DASHBOARD LAYOUT
+
+This is the foundation of the entire application.
+
+Build a reusable DashboardLayout containing:
+
+## 4.1 Sidebar
+
+Create a fixed or appropriately responsive left sidebar.
+
+Desktop width: approximately 250px.
+
+The sidebar should contain:
+
+### Branding
+- Avodal logo/wordmark.
+- Product label: ATTENDANCE.
+
+If the actual Avodal logo asset is unavailable, use a clean typographic treatment rather than inventing an unrelated logo.
+
+### Navigation groups
+
+WORKSPACE
+- Overview
+- Live Attendance
+- Attendance Records
+- Timesheets
+
+WORKFORCE
+- Employees
+- Departments
+- Shift Management
+
+SYSTEM
+- Devices
+- User Management
+- Audit Log
+- Settings
+
+### Sidebar behaviour
+
+- Active route highlighted using a subtle electric-blue background.
+- Icons from Lucide React.
+- Smooth hover states.
+- Collapsible sidebar.
+- Tooltips when collapsed.
+- Expand/collapse behaviour on desktop.
+- Drawer navigation on mobile.
+- Persistent active navigation state.
+
+At the bottom, include:
+- Current user avatar.
+- Administrator name.
+- User role.
+- Profile menu.
+- Sign out action.
+
+## 4.2 Top navigation bar
+
+Create a consistent topbar across authenticated pages.
+
+Include:
+
+Left:
+- Breadcrumb navigation.
+- Current page context.
+
+Right:
+- System connection indicator.
+- Notification button.
+- Current date or date context where appropriate.
+- User avatar and dropdown.
+
+Notifications should open a functional dropdown containing realistic sample notifications, including:
+- Attendance exceptions.
+- Device offline warning.
+- Unmapped employee PIN.
+- Administrative activity.
+
+Provide a notification empty state when all notifications are cleared.
+
+## 4.3 Main content area
+
+The content workspace should:
+- Use the available screen width intelligently.
+- Maintain consistent horizontal padding.
+- Have a light background.
+- Support responsive layouts.
+- Allow page-level scrolling without breaking the sidebar or topbar.
+- Have consistent page heading spacing.
+
+Every page should use a common page header component.
+
+The header should support:
+- Page title.
+- Short description.
+- Breadcrumbs.
+- Primary action.
+- Secondary actions.
+
+---
+
+# 5. PAGE IMPLEMENTATION
+
+Implement all the following pages in detail.
+
+## PAGE 1: LOGIN
+
+Route: `/login`
+
+Create a polished enterprise authentication screen.
+
+Design direction:
+- Split-screen desktop layout.
+- Clean white login panel.
+- Deep navy branding panel.
+- Responsive single-column layout on mobile.
+
+Left section:
+- Avodal branding.
+- Welcome back heading.
+- Supporting text.
+- Email input.
+- Password input.
+- Password visibility toggle.
+- Remember me checkbox.
+- Forgot password link.
+- Sign in button.
+
+Right section:
+- Deep navy background.
+- Avodal brand identity.
+- Product name: Avodal Attendance.
+- Short product statement.
+- Abstract attendance-related visual or carefully designed interface-inspired graphic.
+
+Do not use generic stock photography.
+
+Interactions:
+- Email validation.
+- Password validation.
+- Password visibility toggle.
+- Loading state.
+- Inline validation errors.
+- Successful mock login.
+- Redirect to `/dashboard`.
+
+For demonstration purposes, provide a mock administrator account and a clearly labelled demo login option.
+
+No real authentication is required.
+
+## PAGE 2: FORGOT PASSWORD
+
+Route: `/forgot-password`
+
+Create a minimal recovery page.
+
+Include:
+- Avodal branding.
+- Back to login.
+- Heading: Forgot your password?
+- Supporting explanation.
+- Email address field.
+- Send reset link button.
+
+After submission:
+- Display a success confirmation.
+- Show a neutral message that does not reveal whether an account exists.
+- Provide a return-to-login action.
+
+Implement validation and loading states.
+
+## PAGE 3: RESET PASSWORD
+
+Route: `/reset-password`
+
+Include:
+- New password.
+- Confirm password.
+- Password visibility controls.
+- Password strength feedback.
+- Validation.
+- Update password action.
+- Success state.
+- Return to login.
+
+Use simulated local frontend behaviour.
+
+---
+
+# 6. OVERVIEW DASHBOARD
+
+Route: `/dashboard`
+
+This is the most important page.
+
+Design it as an operational attendance command centre.
+
+The user should understand the current workforce attendance situation within seconds.
+
+### 6.1 Page header
+
+Heading:
+
+"Good morning, Administrator"
+
+Supporting text:
+
+"Here is your workforce attendance summary."
+
+Include:
+- Current date.
+- Current day.
+- Date context.
+- Last data update.
+- System connection state.
+
+Use a date that is consistent with the mock dataset.
+
+### 6.2 KPI cards
+
+Create four prominent cards:
+
+1. On Duty Now
+2. Clocked In Today
+3. Late Arrivals
+4. Missing Clock Out
+
+Illustrative mock values:
+- On Duty Now: 24
+- Clocked In Today: 38
+- Late Arrivals: 4
+- Missing Clock Out: 2
+
+These numbers must be derived from the shared mock attendance dataset wherever practical.
+
+Each card should include:
+- Icon.
+- Label.
+- Large statistic.
+- Small explanatory text.
+- Appropriate semantic colour.
+- Optional contextual comparison.
+- Hover interaction.
+
+Cards must be clickable and navigate to their corresponding filtered pages.
+
+Do not display meaningless percentage comparisons simply to fill space.
+
+### 6.3 Attendance activity section
+
+Create a prominent Live Attendance section.
+
+Display recent attendance events.
+
+Each row should include:
+- Employee avatar or initials.
+- Full employee name.
+- Department.
+- Event type.
+- Punch time.
+- Status badge.
+
+Example events:
+- James Otieno — Front Office — Clock In.
+- Mary Wanjiku — Housekeeping — Clock In.
+- David Kamau — Kitchen — Clock In.
+- Sarah Achieng — Reception — Late Arrival.
+
+Add:
+- Live indicator.
+- Connection status.
+- View all action.
+- Empty state.
+
+New mock events should be able to enter the feed with a subtle animation.
+
+Simulate incoming punches locally. Do not claim actual device connectivity.
+
+### 6.4 Attendance breakdown
+
+Create a visual attendance summary.
+
+Include:
+- Present.
+- Late.
+- Absent.
+- Missing clock out.
+
+Use a clean chart or segmented visual.
+
+Include a department attendance comparison.
+
+Use Recharts where appropriate.
+
+Ensure charts have:
+- Tooltips.
+- Legends where useful.
+- Responsive sizing.
+- Proper labels.
+- Consistent visual styling.
+
+### 6.5 Device health card
+
+Create a dedicated attendance terminal card.
+
+Show:
+- ZKTeco K40.
+- Device name.
+- Device location.
+- Online/offline status.
+- Last seen.
+- Last punch received.
+- Device serial number.
+
+Include a View Device action.
+
+### 6.6 Exceptions panel
+
+Show important attendance exceptions.
+
+Examples:
+- Late arrivals.
+- Missing clock-outs.
+- Unmapped PINs.
+- Employees with incomplete attendance sessions.
+
+Each exception should have a relevant action.
+
+### 6.7 Department summary
+
+Show attendance figures for departments such as:
+- Front Office.
+- Housekeeping.
+- Kitchen.
+- Food & Beverage.
+- Security.
+- Maintenance.
+- Administration.
+
+Keep this section visually compact.
+
+Do not overload the overview with every possible report.
+
+---
+
+# 7. LIVE ATTENDANCE
+
+Route: `/dashboard/live`
+
+Purpose: Monitor attendance punches as they arrive.
+
+Build a dedicated real-time activity interface.
+
+Include:
+
+### Header
+- Live Attendance.
+- Supporting description.
+- Live connection indicator.
+- Last event received.
+- Pause/resume simulated feed control.
+
+### Summary cards
+- Events today.
+- Clock-ins.
+- Clock-outs.
+- Unmapped PINs.
+
+### Live feed
+
+Create a visually strong event feed.
+
+Each event should contain:
+- Employee name.
+- Employee PIN.
+- Department.
+- Event type.
+- Timestamp.
+- Verification method.
+- Device.
+- Attendance interpretation.
+
+Use different visual treatments for:
+- Clock in.
+- Clock out.
+- Late arrival.
+- Unmapped PIN.
+
+Include filters:
+- All events.
+- Clock in.
+- Clock out.
+- Exceptions.
+
+Add:
+- Search.
+- Date filter.
+- Department filter.
+- Device filter.
+
+Simulate live events using local state and a controlled timer.
+
+The simulated feed must be clearly understood as demo data.
+
+Ensure timers are cleaned up when components unmount.
+
+---
+
+# 8. ATTENDANCE RECORDS
+
+Route: `/dashboard/attendance`
+
+This page should provide a comprehensive searchable attendance table.
+
+### Page header
+
+Title: Attendance Records.
+
+Description: Review employee punches, attendance sessions and exceptions.
+
+Primary action:
+- Export CSV.
+
+### Filters
+
+Include:
+- Date range.
+- Employee.
+- Department.
+- Device.
+- Attendance status.
+
+Provide a clear filters action.
+
+### Table columns
+
+- Employee.
+- PIN.
+- Department.
+- Shift.
+- Clock In.
+- Clock Out.
+- Hours Worked.
+- Status.
+- Actions.
+
+Use:
+- Pagination.
+- Sorting.
+- Search.
+- Row hover.
+- Status badges.
+- Responsive behaviour.
+
+### Record details
+
+Clicking a record should open a detailed drawer or modal showing:
+- Employee information.
+- Attendance date.
+- Assigned shift.
+- Punch history.
+- Derived attendance session.
+- Total hours.
+- Lateness.
+- Exceptions.
+- Device information.
+
+### Manual correction
+
+Provide an administrator-only correction workflow.
+
+Allow:
+- Add missing punch.
+- Void an incorrect punch.
+
+Correction form:
+- Employee.
+- Date.
+- Time.
+- Correction type.
+- Mandatory reason.
+
+Show a confirmation step.
+
+Clearly communicate that corrections are separate audited adjustments and do not overwrite raw device punches.
+
+Use simulated local state.
+
+---
+
+# 9. TIMESHEETS
+
+Route: `/dashboard/timesheets`
+
+Build a professional timesheet management page.
+
+### Header
+
+Title: Timesheets.
+
+Description: Review employee working hours and attendance summaries.
+
+### Controls
+- Daily view.
+- Weekly view.
+- Monthly view.
+- Date range selector.
+- Department filter.
+- Employee search.
+- Export CSV.
+
+### Summary cards
+- Total hours worked.
+- Employees with attendance records.
+- Average working hours.
+- Attendance exceptions.
+
+### Timesheet table
+
+Columns:
+- Employee.
+- Department.
+- Assigned shift.
+- Days attended.
+- Total hours.
+- Late arrivals.
+- Absences.
+- Exceptions.
+
+Clicking an employee should expand the row to reveal:
+- Individual dates.
+- Clock-in.
+- Clock-out.
+- Session duration.
+- Exceptions.
+
+Support overnight sessions correctly.
+
+Example:
+
+Shift starts: 22:00.
+
+Clock in: 21:55.
+
+Clock out: 06:05 next day.
+
+The session must be treated as one continuous attendance session.
+
+Use realistic mock data.
+
+CSV export should generate an actual downloadable CSV from the current filtered dataset.
+
+Do not implement payroll, payslips or salary calculations.
+
+---
+
+# 10. EMPLOYEE MANAGEMENT
+
+Route: `/dashboard/employees`
+
+Create a comprehensive employee directory.
+
+### Header
+- Employees.
+- Supporting description.
+- Add Employee button.
+
+### Summary cards
+- Total employees.
+- Active employees.
+- Inactive employees.
+- Unmapped PINs.
+
+### Employee directory
+
+Support both:
+- Table view.
+- Optional compact card view.
+
+Table columns:
+- Employee.
+- Device PIN.
+- Department.
+- Assigned shift.
+- Status.
+- Last attendance.
+- Actions.
+
+Include:
+- Search.
+- Department filters.
+- Status filters.
+- Pagination.
+- Sorting.
+
+### Add Employee
+
+Create a polished modal or dedicated form.
+
+Fields:
+- Full name.
+- Device PIN.
+- Department.
+- Assigned shift.
+- Active status.
+
+Include:
+- Required field validation.
+- Duplicate PIN validation.
+- Save.
+- Cancel.
+- Success feedback.
+
+### Edit Employee
+
+Allow authorised administrators to edit employee details.
+
+### Employee profile
+
+Route: `/dashboard/employees/:id`
+
+Create a complete employee detail page.
+
+Header:
+- Employee avatar.
+- Full name.
+- Employee PIN.
+- Department.
+- Active status.
+- Edit action.
+
+Include three tabs:
+
+1. Overview
+2. Attendance History
+3. Timesheets
+
+Overview:
+- Assigned shift.
+- Department.
+- Employee status.
+- Total attendance sessions.
+- Total hours for selected period.
+- Recent activity.
+
+Attendance History:
+- Date.
+- Clock in.
+- Clock out.
+- Hours.
+- Status.
+
+Timesheets:
+- Period summary.
+- Hours worked.
+- Lateness.
+- Exceptions.
+
+Include a breadcrumb back to Employees.
+
+### Unmapped PIN handling
+
+Unmapped PINs must be visible and actionable.
+
+Create a clear warning state with a Map Employee action.
+
+Allow an administrator to associate an unmapped PIN with an employee record through a mock workflow.
+
+Do not discard or hide unmapped attendance records.
+
+---
+
+# 11. DEPARTMENTS
+
+Route: `/dashboard/departments`
+
+Create a department management page.
+
+Include:
+- Department directory.
+- Department name.
+- Employee count.
+- Active employee count.
+- Attendance summary.
+- Department status.
+
+Actions:
+- Add department.
+- Edit department.
+- View department details.
+
+Department detail view should show:
+- Department information.
+- Employee list.
+- Attendance summary.
+- Department-level exceptions.
+
+Use mock data.
+
+Department CRUD is a frontend demonstration requirement. The actual department API will need to be defined separately.
+
+---
+
+# 12. SHIFT MANAGEMENT
+
+Route: `/dashboard/shifts`
+
+This module manages predefined shift configurations and employee shift assignments.
+
+Do not build a full shift rostering or drag-and-drop scheduling system. Leave management and shift rostering are outside the current PRD scope.
+
+### Page header
+
+Title: Shift Management.
+
+Description: Configure standard working shifts and assign them to employees.
+
+Primary action: Create Shift.
+
+### Shift summary cards
+
+- Total shifts.
+- Employees assigned.
+- Overnight shifts.
+- Employees without an assigned shift.
+
+### Shift directory
+
+Display shift cards or a clean data table.
+
+Each shift should show:
+- Shift name.
+- Start time.
+- End time.
+- Duration.
+- Grace period.
+- Overnight indicator.
+- Number of assigned employees.
+
+Example mock shifts:
+
+Morning Shift:
+- 06:00–14:00.
+- 10-minute grace period.
+
+Afternoon Shift:
+- 14:00–22:00.
+- 10-minute grace period.
+
+Night Shift:
+- 22:00–06:00.
+- 15-minute grace period.
+
+These are sample configurations, not confirmed hotel policies.
+
+### Create/Edit Shift
+
+Fields:
+- Shift name.
+- Start time.
+- End time.
+- Grace period in minutes.
+
+Automatically determine whether the shift crosses midnight.
+
+Show a clear overnight indicator.
+
+Display the calculated shift duration.
+
+Include:
+- Form validation.
+- Save.
+- Cancel.
+- Confirmation.
+- Success feedback.
+
+### Shift detail
+
+Show:
+- Shift configuration.
+- Assigned employees.
+- Attendance summary for employees assigned to that shift.
+
+Include employee assignment management.
+
+Ensure overnight shift logic is represented correctly in the interface.
+
+---
+
+# 13. DEVICE MANAGEMENT
+
+Route: `/dashboard/devices`
+
+Build a technical device management interface.
+
+### Header
+
+Title: Devices.
+
+Description: Monitor registered attendance terminals and communication status.
+
+Primary action: Register Device.
+
+### Summary cards
+
+- Total devices.
+- Online devices.
+- Offline devices.
+- Last communication status.
+
+### Device list
+
+Show:
+- Device name.
+- Device model.
+- Serial number.
+- Location.
+- Online/offline status.
+- Last seen.
+- Last punch.
+- Active status.
+- Actions.
+
+Mock device:
+
+Model: ZKTeco K40.
+
+Location: Main Hotel.
+
+Include realistic mock serial number and IP address, clearly marked as demonstration values.
+
+### Device detail
+
+Route: `/dashboard/devices/:id`
+
+Include:
+
+Overview:
+- Device name.
+- Model.
+- Serial number.
+- Location.
+- Status.
+- Last seen.
+- Last punch.
+- Last known IP.
+- Time zone.
+
+Communication:
+- Recent communication events.
+- Last successful heartbeat.
+- Last attendance record.
+- Communication history.
+
+Configuration:
+- Device timezone.
+- Active/inactive status.
+
+Provide Edit Device and Register Device forms.
+
+Do not implement actual device commands or remote fingerprint/user management.
+
+### Offline state
+
+Create a visually clear offline device state.
+
+Show:
+- Offline badge.
+- Last successful communication.
+- Warning message.
+- Last received punch.
+- Link to device details.
+
+Do not confuse API availability with terminal availability.
+
+---
+
+# 14. USER MANAGEMENT
+
+Route: `/dashboard/users`
+
+Build a dashboard account management module.
+
+The PRD defines two primary roles:
+
+ADMIN:
+- Full administrative access.
+
+MANAGER:
+- Read-only attendance access, restricted to their own department.
+
+### User table
+
+Columns:
+- Name.
+- Email.
+- Role.
+- Department.
+- Account status.
+- Last login.
+- Actions.
+
+### Add User
+
+Fields:
+- Full name.
+- Email.
+- Role.
+- Department where applicable.
+- Account status.
+
+### Edit User
+
+Allow an administrator to:
+- Change role.
+- Change department assignment.
+- Activate/deactivate accounts.
+
+Show confirmation before changing important permissions.
+
+### Role management
+
+Provide a clear role permissions summary.
+
+Do not implement an elaborate custom permissions builder unless explicitly needed.
+
+Ensure manager-facing navigation and UI reflect read-only permissions.
+
+Use mock authentication and role state to demonstrate the different experiences.
+
+---
+
+# 15. AUDIT LOG
+
+Route: `/dashboard/audit-log`
+
+Create an administrative activity history page.
+
+Display:
+- Timestamp.
+- User.
+- Action.
+- Affected entity.
+- Description.
+
+Example events:
+- Employee created.
+- Employee details updated.
+- Shift created.
+- Shift configuration changed.
+- Attendance adjustment added.
+- Attendance adjustment voided.
+- User role updated.
+- Device registered.
+
+Include:
+- Search.
+- Date filters.
+- User filters.
+- Action type filters.
+- Pagination.
+- Event details drawer.
+
+The audit log should be read-only.
+
+Use a clean chronological layout with optional activity timeline styling.
+
+---
+
+# 16. SETTINGS
+
+Route: `/dashboard/settings`
+
+Create a structured settings interface with tabs or a vertical settings navigation.
+
+Sections:
+
+### General
+- Product name.
+- Organisation name.
+- Default timezone.
+- Date format.
+- Time format.
+
+### Attendance Rules
+- Punch pairing method.
+- Default grace period.
+- Missing clock-out handling.
+- Overnight shift behaviour.
+
+### Devices
+- Offline warning threshold.
+- Device timezone configuration guidance.
+
+### Data & Retention
+- Attendance record retention information.
+- Raw ingest log retention information.
+
+### Account & Security
+- Current user details.
+- Password change interface.
+- Session information.
+
+For settings that are not yet supported by the actual backend, demonstrate the interface with local state and clearly isolate them from implemented PRD functionality.
+
+Do not invent real backend capabilities.
+
+---
+
+# 17. MOCK DATA ARCHITECTURE
+
+This is a critical requirement.
+
+Do not hardcode unrelated example data independently inside every page.
+
+Create a centralized mock data system.
+
+Suggested structure:
+
+src/
+  data/
+    mockEmployees.ts
+    mockDepartments.ts
+    mockShifts.ts
+    mockDevices.ts
+    mockPunches.ts
+    mockAttendance.ts
+    mockTimesheets.ts
+    mockUsers.ts
+    mockAuditLogs.ts
+    mockNotifications.ts
+
+  services/
+    mockAttendanceService.ts
+    mockEmployeeService.ts
+    mockShiftService.ts
+    mockDeviceService.ts
+    mockUserService.ts
+
+Create TypeScript interfaces for:
+
+Employee
+Department
+Shift
+Device
+Punch
+AttendanceSession
+PunchAdjustment
+DashboardUser
+AuditLogEntry
+Notification
+
+### Data consistency
+
+Use one coherent mock dataset throughout the application.
+
+If an employee is edited on the Employees page, the change should be reflected in:
+- Employee directory.
+- Employee profile.
+- Attendance tables.
+- Timesheets.
+- Department summaries.
+
+If a shift is edited, its configuration should be reflected in employee assignments and shift details.
+
+If a punch adjustment is created, update the relevant local attendance views.
+
+Use a shared mock data store or service layer to support this behaviour.
+
+Do not make separate mock records that contradict one another.
+
+### Realistic data
+
+Create approximately 35–45 employees across the hotel's departments.
+
+Use plausible Kenyan names.
+
+Create:
+- 6–7 departments.
+- 3–5 shift definitions.
+- At least one overnight shift.
+- One ZKTeco K40 device.
+- Multiple weeks of attendance history.
+- A realistic mixture of punctual arrivals, late arrivals, absences, missing clock-outs and completed sessions.
+- A small number of unmapped PIN records.
+- Several audit events.
+- Several notifications.
+
+Use East Africa Time (Africa/Nairobi, UTC+3) consistently.
+
+Do not generate random data on every render.
+
+The dataset must remain predictable and internally consistent.
+
+### Attendance calculations
+
+Implement reusable frontend mock calculation functions.
+
+Support:
+- Punch pairing.
+- Attendance session derivation.
+- Total working hours.
+- Late arrival calculation.
+- Missing clock-out detection.
+- Overnight session handling.
+- Attendance summary by employee.
+- Attendance summary by department.
+
+Use assigned shifts and grace periods when determining lateness.
+
+Treat device status codes as hints rather than the sole source of attendance interpretation.
+
+Keep raw punch records separate from derived attendance sessions.
+
+Manual adjustments must not overwrite original punches.
+
+---
+
+# 18. FUNCTIONAL INTERACTIONS
+
+This must not be a static visual prototype.
+
+Every visible control should do something meaningful.
+
+Implement:
+
+- Sidebar navigation.
+- Breadcrumb navigation.
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Dropdowns.
+- Tabs.
+- Modals.
+- Drawers.
+- Forms.
+- Form validation.
+- Toast notifications.
+- Confirmation dialogs.
+- Table row actions.
+- Employee creation and editing.
+- Department creation and editing.
+- Shift creation and editing.
+- Device editing.
+- User management.
+- Attendance corrections.
+- CSV downloads.
+- Notification interactions.
+- Profile menu.
+- Mock login/logout.
+- Simulated live attendance.
+
+Use local state or the shared mock services.
+
+Persist appropriate demo changes using localStorage if necessary so the experience remains consistent across navigation and page reloads.
+
+Do not introduce localStorage as the permanent authentication architecture.
+
+Clearly separate mock services from future API services.
+
+---
+
+# 19. MOTION DESIGN AND ANIMATION
+
+Use Framer Motion (`motion/react`) for meaningful motion.
+
+The application should feel refined and responsive.
+
+Do not overanimate.
+
+### Page transitions
+- Short fade-in.
+- Subtle vertical movement.
+- Approximately 180–250ms.
+
+### Sidebar
+- Smooth collapse and expansion.
+- Active item transition.
+- Subtle hover feedback.
+
+### Cards
+- Small hover elevation.
+- Smooth border or background transition.
+- No excessive floating effects.
+
+### Statistic cards
+- Smooth numerical updates when values change.
+- Avoid repeatedly animating unchanged numbers.
+
+### Live attendance
+- New entries animate into the feed.
+- Brief highlight on incoming events.
+- Status indicators update smoothly.
+
+### Modals and drawers
+- Smooth entry and exit.
+- Backdrop fade.
+- Consistent animation timing.
+
+### Loading states
+- Skeleton cards.
+- Skeleton tables.
+- Loading buttons.
+- Empty states.
+
+### Charts
+- Smooth initial animation.
+- Tooltips.
+- Responsive resizing.
+
+Use a consistent easing curve.
+
+Respect reduced-motion preferences.
+
+Avoid continuous decorative animation, excessive pulsing and animations that interfere with reading or data interaction.
+
+---
+
+# 20. RESPONSIVE DESIGN
+
+The application must work on:
+
+- Large desktop screens.
+- Standard laptop screens.
+- Tablets.
+- Mobile phones.
+
+Desktop:
+- Full sidebar.
+- Multi-column dashboard.
+- Detailed tables.
+
+Tablet:
+- Collapsible sidebar.
+- Adaptive grid layouts.
+- Reduced horizontal spacing.
+
+Mobile:
+- Drawer navigation.
+- Two-column KPI cards where space permits.
+- Stacked content.
+- Mobile-friendly forms.
+- Horizontally scrollable tables or compact alternative layouts.
+- Full-width modal sheets when appropriate.
+
+Do not simply shrink the desktop layout to fit mobile.
+
+Design the mobile experience deliberately.
+
+---
+
+# 21. REUSABLE COMPONENT SYSTEM
+
+Build reusable components rather than duplicating markup.
+
+Suggested components:
+
+Layout:
+- DashboardLayout
+- Sidebar
+- Topbar
+- MobileNavigation
+- PageHeader
+- Breadcrumbs
+
+Dashboard:
+- StatCard
+- AttendanceChart
+- DepartmentAttendance
+- LiveActivityFeed
+- DeviceHealthCard
+- ExceptionPanel
+
+Data:
+- DataTable
+- TableToolbar
+- FilterBar
+- DateRangePicker
+- Pagination
+- EmptyState
+
+Status:
+- StatusBadge
+- ConnectionIndicator
+- AttendanceStatus
+- DeviceStatus
+
+Interactions:
+- Modal
+- Drawer
+- ConfirmDialog
+- Dropdown
+- Tabs
+- Toast
+- FormField
+
+Employee:
+- EmployeeAvatar
+- EmployeeForm
+- EmployeeProfileHeader
+
+Shift:
+- ShiftCard
+- ShiftForm
+- ShiftAssignment
+
+Ensure the design system remains consistent across all pages.
+
+Use reusable components with typed props.
+
+Avoid unnecessary abstraction. Reuse should improve consistency and maintainability.
+
+---
+
+# 22. FRONTEND ARCHITECTURE AND CODE QUALITY
+
+Follow these engineering requirements:
+
+- Use TypeScript throughout.
+- Use functional React components.
+- Use clear component boundaries.
+- Use React Router for routing.
+- Use a central route configuration.
+- Separate presentation from business logic.
+- Separate mock data from components.
+- Use reusable hooks.
+- Use reusable form components.
+- Use semantic HTML.
+- Use accessible controls.
+- Use proper keyboard interactions.
+- Use appropriate loading and error states.
+- Clean up event listeners and timers.
+- Avoid unnecessary re-renders.
+- Avoid oversized components.
+- Avoid duplicated business logic.
+- Avoid `any` wherever possible.
+
+Keep the architecture ready for future REST API integration.
+
+Do not implement backend endpoints or fabricate successful API responses.
+
+The future API will provide:
+- Authentication.
+- Employees.
+- Shifts.
+- Devices.
+- Punches.
+- Attendance summaries.
+- Timesheets.
+- CSV exports.
+- User management.
+- Punch adjustments.
+
+Keep the mock services sufficiently isolated that they can later be replaced with actual API implementations.
+
+---
+
+# 23. IMPORTANT PRODUCT AND SCOPE CONSTRAINTS
+
+Follow the PRD strictly.
+
+The following are in scope:
+- Employee management.
+- PIN mapping.
+- Shift definitions.
+- Attendance records.
+- Live attendance presentation.
+- Attendance session derivation.
+- Timesheets.
+- Manual punch adjustments.
+- Device monitoring.
+- User management.
+- Role-based UI.
+- Audit history.
+- CSV exports.
+
+The following are out of scope for this release:
+- Payroll.
+- Payslips.
+- Leave management.
+- Full shift rostering.
+- Fingerprint template storage.
+- Remote fingerprint enrolment.
+- Remote device user management.
+- Native mobile applications.
+- Support for other terminal brands.
+
+Do not add these as implemented features.
+
+The K40 sends device PINs, timestamps, status codes and verification information. Employee identities are mapped within the application.
+
+The dashboard communicates with the future REST API. It does not communicate directly with the K40.
+
+Raw punches must remain immutable.
+
+Overnight shifts must be supported.
+
+All displayed dates and times should use East Africa Time.
+
+Manager access is read-only and restricted to their department.
+
+---
+
+# 24. VISUAL QUALITY AND FINISHING REQUIREMENTS
+
+Before considering the task complete, review every route.
+
+The finished interface must have:
+
+- Consistent spacing.
+- Consistent typography.
+- Consistent card treatment.
+- Proper page hierarchy.
+- Professional tables.
+- Useful empty states.
+- Useful loading states.
+- Useful error states.
+- Functional dropdowns.
+- Functional forms.
+- Correct modal behaviour.
+- Responsive layouts.
+- Consistent iconography.
+- No broken navigation.
+- No placeholder content.
+- No dead buttons.
+- No horizontal overflow on desktop.
+- No accidental horizontal page scrolling on mobile.
+- No contradictory mock data.
+
+Do not sacrifice functionality for visual appearance.
+
+Do not sacrifice visual quality for implementation speed.
+
+The dashboard should look like a finished SaaS product.
+
+---
+
+# 25. IMPLEMENTATION WORKFLOW
+
+Work in the following order.
+
+### Phase 1: Project inspection
+
+- Inspect the existing repository.
+- Identify the existing stack and dependencies.
+- Review the current project structure.
+- Preserve working configurations.
+- Establish the application architecture.
+
+### Phase 2: Design system
+
+Implement:
+- Colour tokens.
+- Typography.
+- Spacing.
+- Buttons.
+- Inputs.
+- Cards.
+- Badges.
+- Tables.
+- Modals.
+- Drawers.
+- Toasts.
+- Icons.
+
+### Phase 3: Application shell
+
+Build:
+- Authentication layout.
+- Dashboard layout.
+- Sidebar.
+- Topbar.
+- Navigation.
+- Responsive behaviour.
+
+### Phase 4: Mock data
+
+Build the centralized mock dataset and reusable attendance calculation functions.
+
+### Phase 5: Authentication
+
+Complete:
+- Login.
+- Forgot password.
+- Reset password.
+- Mock authentication.
+- Role switching for demonstration.
+
+### Phase 6: Core dashboard
+
+Build the Overview page completely.
+
+Pay particular attention to the quality of this screen.
+
+### Phase 7: Remaining modules
+
+Implement every route:
+
+- Live Attendance.
+- Attendance Records.
+- Timesheets.
+- Employees.
+- Employee Details.
+- Departments.
+- Shift Management.
+- Devices.
+- Device Details.
+- User Management.
+- Audit Log.
+- Settings.
+
+### Phase 8: Interaction and motion
+
+Implement all actions, transitions, simulated live updates and feedback.
+
+### Phase 9: Quality assurance
+
+Test every route and interaction.
+
+Verify:
+- Navigation.
+- Form submissions.
+- Search.
+- Filtering.
+- Pagination.
+- Sorting.
+- Mock CRUD.
+- Attendance calculations.
+- Overnight shifts.
+- Punch adjustments.
+- CSV exports.
+- Mobile navigation.
+- Role-based visibility.
+- Empty and error states.
+
+Run the production build and resolve all TypeScript errors, build errors and console warnings.
+
+---
+
+# 26. FINAL DELIVERY EXPECTATIONS
+
+Deliver a complete, working frontend application.
+
+The result must include:
+
+1. Fully implemented login page.
+2. Fully implemented forgot password page.
+3. Fully implemented reset password page.
+4. Complete dashboard shell.
+5. All dashboard routes.
+6. Centralized realistic mock data.
+7. Functional interactions.
+8. Responsive layouts.
+9. Motion and micro-interactions.
+10. Consistent Avodal branding.
+11. Reusable component architecture.
+12. Working CSV exports.
+13. Mock authentication and role demonstrations.
+14. Successful production build.
+
+Do not stop after creating the dashboard overview.
+
+Do not create screenshots or static mockups in place of actual React pages.
+
+Do not leave unfinished routes for future implementation.
+
+Do not ask for approval after each page. Make sensible design decisions and complete the implementation.
+
+At the end, provide a concise development summary covering:
+- Pages implemented.
+- Major components created.
+- Mock data architecture.
+- Functional interactions.
+- Any known limitations.
+- Commands to run the application.
+
+## FINAL DESIGN PRINCIPLE
+
+Build Avodal Attendance as a serious workforce management product.
+
+It should feel reliable, structured, modern, technically precise and easy to operate.
+
+The dashboard should communicate attendance information clearly, make exceptions immediately visible and give administrators efficient control over employee records, shift configurations and attendance data.
+
+Prioritise clarity, usability, consistency and engineering quality.
+
+**Build the complete application, not just a visual demonstration of a dashboard.**

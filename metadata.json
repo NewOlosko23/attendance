@@ -1,0 +1,6 @@
+{
+  "name": "Avodal Attendance",
+  "description": "Enterprise workforce time and attendance management dashboard engineered around ZKTeco K40 terminals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
