@@ -30,8 +30,8 @@ export const LoginPage: React.FC = () => {
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: 'admin@savannacrest.co.ke',
-      password: 'Password123!',
+      email: 'admin@abila.co.ke',
+      password: 'Abila2026!',
       rememberMe: true,
     },
   });
@@ -96,7 +96,7 @@ export const LoginPage: React.FC = () => {
                   autoComplete="email"
                   {...register('email')}
                   className="w-full rounded-md border border-[#E5E7EB] bg-white py-2.5 pl-9 pr-3 text-sm text-[#0D1117] placeholder:text-[#9CA3AF] focus:border-[#2563EB] focus:outline-none"
-                  placeholder="name@company.com"
+                  placeholder="admin@abila.co.ke"
                 />
               </div>
               {errors.email && (

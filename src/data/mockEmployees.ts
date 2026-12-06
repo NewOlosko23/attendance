@@ -51,7 +51,7 @@ export const initialEmployees: Employee[] = [
   { id: 'emp-37', fullName: 'George Gacheru', devicePin: '1037', departmentId: 'dept-mt', shiftId: null, jobTitle: 'Relief Electrician', phone: '+254 719 520 884', status: 'ACTIVE', hiredAt: '2025-04-01' },
 
   // Administration (3)
-  { id: 'emp-38', fullName: 'Grace Muthoni', devicePin: '1038', departmentId: 'dept-ad', shiftId: 'shift-day', jobTitle: 'HR & Operations Administrator', phone: '+254 722 119 400', status: 'ACTIVE', hiredAt: '2021-11-01' },
+  { id: 'emp-38', fullName: 'Francis Oloo', devicePin: '1038', departmentId: 'dept-ad', shiftId: 'shift-day', jobTitle: 'HR & Operations Administrator', phone: '+254 722 119 400', status: 'ACTIVE', hiredAt: '2021-11-01' },
   { id: 'emp-39', fullName: 'Beatrice Njeri', devicePin: '1039', departmentId: 'dept-ad', shiftId: 'shift-day', jobTitle: 'Accounts & Procurement Officer', phone: '+254 733 482 195', status: 'ACTIVE', hiredAt: '2023-06-05' },
   { id: 'emp-40', fullName: 'Stephen Macharia', devicePin: '1040', departmentId: 'dept-ad', shiftId: 'shift-day', jobTitle: 'IT & Systems Coordinator', phone: '+254 714 908 322', status: 'ACTIVE', hiredAt: '2024-01-22' },
 ];

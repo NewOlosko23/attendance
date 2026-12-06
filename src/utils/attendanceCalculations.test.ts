@@ -281,7 +281,7 @@ test('manual adjustment adds missing clock-out without mutating raw punches', ()
     adjustedTimestamp: '2026-12-01T21:02:00+03:00',
     reason: 'Employee forgot to punch out at shift handover',
     createdByUserId: 'usr-admin',
-    createdByName: 'Grace Muthoni',
+    createdByName: 'Francis Oloo',
     createdAt: '2026-12-02T09:00:00+03:00',
   };
 

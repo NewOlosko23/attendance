@@ -132,7 +132,7 @@ function buildInitialPunches(): Punch[] {
     { pin: '1034', time: '06:55' }, // Samuel Odhiambo - Maintenance
     { pin: '1035', time: '07:25' }, // Patrick Maina - Maintenance (Late 25m)
     { pin: '1037', time: '06:59', method: 'PIN' }, // George Gacheru - Relief Electrician
-    { pin: '1038', time: '06:51' }, // Grace Muthoni - Administration
+    { pin: '1038', time: '06:51' }, // Francis Oloo - Administration
     { pin: '1039', time: '07:00' }, // Beatrice Njeri - Administration
     { pin: '1040', time: '07:31' }, // Stephen Macharia - Administration (Late 31m)
   ];
@@ -183,7 +183,7 @@ export const initialAdjustments: PunchAdjustment[] = [
     adjustedTimestamp: '2026-11-28T21:05:00+03:00',
     reason: 'Concierge escorted VIP guests to evening airport transfer and missed 21:00 terminal clock-out.',
     createdByUserId: 'usr-1',
-    createdByName: 'Grace Muthoni',
+    createdByName: 'Francis Oloo',
     createdAt: '2026-11-29T09:15:00+03:00',
   },
 ];

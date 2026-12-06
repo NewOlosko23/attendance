@@ -215,6 +215,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                         markNotificationRead(item.id);
                         setNotifOpen(false);
                         navigate(item.linkTo);
+                        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
                       }}
                       className={`flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-[#F7F8FA] transition-colors ${
                         item.read ? 'opacity-70' : 'bg-blue-50/25'
@@ -262,9 +263,9 @@ export const Topbar: React.FC<TopbarProps> = ({
             aria-expanded={userOpen}
             className="flex items-center gap-2 rounded-md border border-[#E5E7EB] bg-white py-1 pl-1.5 pr-2.5 hover:bg-[#F7F8FA] transition-colors"
           >
-            <EmployeeAvatar name={currentUser?.fullName ?? 'Grace Muthoni'} size="sm" />
+            <EmployeeAvatar name={currentUser?.fullName ?? 'Francis Oloo'} size="sm" />
             <span className="hidden sm:inline text-xs font-medium text-[#0D1117] whitespace-nowrap">
-              {currentUser?.fullName ?? 'Grace Muthoni'}
+              {currentUser?.fullName ?? 'Francis Oloo'}
             </span>
             <ChevronDown className="h-3.5 w-3.5 text-[#6B7280]" />
           </button>

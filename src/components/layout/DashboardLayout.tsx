@@ -39,7 +39,6 @@ export const DashboardLayout: React.FC = () => {
     <div className="flex min-h-screen w-full bg-[#F7F8FA] text-[#0D1117]">
       <Sidebar
         collapsed={sidebarCollapsed}
-        onToggleCollapse={toggleSidebar}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
       />

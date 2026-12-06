@@ -4,8 +4,6 @@ import { NavLink } from 'react-router-dom';
 import {
   Activity,
   Building2,
-  ChevronLeft,
-  ChevronRight,
   ClipboardList,
   Clock,
   Cpu,
@@ -64,14 +62,12 @@ interface TooltipState {
 
 interface SidebarProps {
   collapsed: boolean;
-  onToggleCollapse: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
   collapsed,
-  onToggleCollapse,
   mobileOpen,
   onCloseMobile,
 }) => {
@@ -156,40 +152,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <X className="h-4 w-4" />
             </button>
           )}
-          {!isMobile && !isCompact && (
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              aria-label="Collapse sidebar"
-              className="rounded-md p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-          )}
         </div>
-
-        {!isMobile && isCompact && (
-          <div className="flex justify-center border-b border-white/10 py-2">
-            <button
-              type="button"
-              onClick={() => {
-                hideTooltip();
-                onToggleCollapse();
-              }}
-              onMouseEnter={(e) => showTooltip('expand-sidebar', 'Expand sidebar', e.currentTarget)}
-              onMouseLeave={hideTooltip}
-              onFocus={(e) => showTooltip('expand-sidebar', 'Expand sidebar', e.currentTarget)}
-              onBlur={hideTooltip}
-              aria-label="Expand sidebar"
-              aria-describedby={
-                tooltip?.id === 'expand-sidebar' ? 'sidebar-tooltip-expand-sidebar' : undefined
-              }
-              className="rounded-md p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        )}
 
         {/* Navigation Groups */}
         <nav

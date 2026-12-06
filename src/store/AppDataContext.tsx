@@ -78,8 +78,8 @@ function loadInitialState(): PersistedState {
           .filter((u) => u && u.role === 'ADMIN')
           .map(({ id, fullName, email, status, lastLogin }) => ({
             id,
-            fullName,
-            email,
+            fullName: fullName === 'Grace Muthoni' ? 'Francis Oloo' : fullName,
+            email: email.replace(/@savannacrest\.co\.ke$/i, '@abila.co.ke'),
             role: 'ADMIN' as const,
             status,
             lastLogin,
@@ -92,11 +92,57 @@ function loadInitialState(): PersistedState {
         : isAutostart
         ? 'usr-1'
         : null;
+    const loadedSettings = parsed.settings
+      ? {
+          ...defaults.settings,
+          ...parsed.settings,
+          organisationName:
+            parsed.settings.organisationName === 'Savanna Crest Hotel — Nairobi'
+              ? defaults.settings.organisationName
+              : parsed.settings.organisationName,
+        }
+      : defaults.settings;
+    const loadedDevices = Array.isArray(parsed.devices)
+      ? parsed.devices.map((d) => ({
+          ...d,
+          location: d.location.replace(/^Main Hotel\s*—/i, 'Abila Kamwalimu —'),
+        }))
+      : defaults.devices;
+    const loadedEmployees = Array.isArray(parsed.employees)
+      ? parsed.employees.map((e) => ({
+          ...e,
+          fullName: e.fullName === 'Grace Muthoni' ? 'Francis Oloo' : e.fullName,
+        }))
+      : defaults.employees;
+    const loadedDepartments = Array.isArray(parsed.departments)
+      ? parsed.departments.map((d) => ({
+          ...d,
+          managerName: d.managerName === 'Grace Muthoni' ? 'Francis Oloo' : d.managerName,
+        }))
+      : defaults.departments;
+    const loadedAuditLogs = Array.isArray(parsed.auditLogs)
+      ? parsed.auditLogs.map((a) => ({
+          ...a,
+          userName: a.userName === 'Grace Muthoni' ? 'Francis Oloo' : a.userName,
+        }))
+      : defaults.auditLogs;
+    const loadedAdjustments = Array.isArray(parsed.adjustments)
+      ? parsed.adjustments.map((adj) => ({
+          ...adj,
+          createdByName: adj.createdByName === 'Grace Muthoni' ? 'Francis Oloo' : adj.createdByName,
+        }))
+      : defaults.adjustments;
 
     return {
       ...defaults,
       ...parsed,
       users: validUsers,
+      settings: loadedSettings,
+      devices: loadedDevices,
+      employees: loadedEmployees,
+      departments: loadedDepartments,
+      auditLogs: loadedAuditLogs,
+      adjustments: loadedAdjustments,
       currentUserId: validUserId,
     };
   } catch {
@@ -303,19 +349,17 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         return { ok: false, error: 'Email and password are required.' };
       }
       const matched = state.users.find((u) => u.email.toLowerCase() === normalized);
-      if (matched) {
-        if (matched.status !== 'ACTIVE') {
-          return { ok: false, error: 'This account is inactive. Contact an administrator.' };
-        }
-        setState((prev) => ({ ...prev, currentUserId: matched.id }));
-        return { ok: true };
+      if (!matched) {
+        return { ok: false, error: 'Invalid email or password.' };
       }
-      if (password.length >= 6) {
-        // Allow demo login with valid format
-        setState((prev) => ({ ...prev, currentUserId: 'usr-1' }));
-        return { ok: true };
+      if (matched.status !== 'ACTIVE') {
+        return { ok: false, error: 'This account is inactive. Contact an administrator.' };
       }
-      return { ok: false, error: 'Invalid credentials. Try the demo administrator account.' };
+      if (password !== 'Abila2026!') {
+        return { ok: false, error: 'Invalid email or password.' };
+      }
+      setState((prev) => ({ ...prev, currentUserId: matched.id }));
+      return { ok: true };
     },
     [state.users]
   );

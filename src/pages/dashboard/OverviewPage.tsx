@@ -51,6 +51,7 @@ export const OverviewPage: React.FC = () => {
     punches,
     sessions,
     shifts,
+    settings,
     unmappedPins,
     overviewMetrics,
     liveSimulationEnabled,
@@ -225,7 +226,7 @@ export const OverviewPage: React.FC = () => {
     <div>
       <PageHeader
         title="Good morning, Administrator"
-        description="Here is your workforce attendance summary."
+        description={`Workforce attendance summary for ${settings.organisationName}.`}
         meta={
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#6B7280]">
             <span className="font-medium text-[#0D1117]">Thursday, 03 December 2026</span>

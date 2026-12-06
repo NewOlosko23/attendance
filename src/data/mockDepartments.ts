@@ -60,7 +60,7 @@ export const initialDepartments: Department[] = [
     name: 'Administration',
     code: 'AD',
     description: 'Hotel general management, human resources, procurement, and finance.',
-    managerName: 'Grace Muthoni',
+    managerName: 'Francis Oloo',
     status: 'ACTIVE',
     createdAt: '2025-01-15T08:00:00+03:00',
   },

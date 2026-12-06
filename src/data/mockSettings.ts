@@ -2,7 +2,7 @@ import type { AppSettings } from '../types/attendance';
 
 export const initialSettings: AppSettings = {
   productName: 'Employee Attendance',
-  organisationName: 'Savanna Crest Hotel — Nairobi',
+  organisationName: 'Abila Kamwalimu',
   defaultTimezone: 'Africa/Nairobi',
   dateFormat: 'DD/MM/YYYY',
   timeFormat: '24h',

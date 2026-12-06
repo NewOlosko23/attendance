@@ -75,7 +75,7 @@ export const ForgotPasswordPage: React.FC = () => {
                     type="email"
                     {...register('email')}
                     className="w-full rounded-md border border-[#E5E7EB] bg-white py-2.5 pl-9 pr-3 text-sm text-[#0D1117] placeholder:text-[#9CA3AF] focus:border-[#2563EB] focus:outline-none"
-                    placeholder="name@company.com"
+                    placeholder="admin@abila.co.ke"
                   />
                 </div>
                 {errors.email && (
